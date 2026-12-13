@@ -12,5 +12,11 @@
       "source": "/(.*)",
       "destination": "/public/index.html"
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/cleanup",
+      "schedule": "0 * * * *"
+    }
   ]
 }
