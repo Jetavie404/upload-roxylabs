@@ -7,7 +7,7 @@ cloudinary.config({
 });
 
 const countMatching = async (createdAtFilter = '') => {
-  const expression = ['folder=roxylabs', createdAtFilter].filter(Boolean).join(' AND ');
+  const expression = ['asset_folder=roxylabs', createdAtFilter].filter(Boolean).join(' AND ');
   const result = await cloudinary.search.expression(expression).max_results(1).execute();
   return Number(result.total_count || 0);
 };
