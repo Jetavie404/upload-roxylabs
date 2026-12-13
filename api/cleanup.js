@@ -25,20 +25,22 @@ export default async function handler(req, res) {
     const now = Math.floor(Date.now() / 1000);
 
     for (const [duration, seconds] of Object.entries(EXPIRY)) {
+      for (const resource_type of ['image', 'video', 'raw']) {
       let next_cursor;
       do {
         const page = await cloudinary.api.resources_by_tag(`roxylabs_exp_${duration}`, {
-          resource_type: 'image', max_results: 100, ...(next_cursor ? { next_cursor } : {}),
+          resource_type, max_results: 100, ...(next_cursor ? { next_cursor } : {}),
         });
         const expired = (page.resources || []).filter(asset =>
           Number(asset.created_at ? Date.parse(asset.created_at) / 1000 : now) + seconds <= now
         );
         for (const asset of expired) {
-          await cloudinary.uploader.destroy(asset.public_id, { resource_type: 'image', invalidate: true });
+          await cloudinary.uploader.destroy(asset.public_id, { resource_type, invalidate: true });
           deleted++;
         }
         next_cursor = page.next_cursor;
       } while (next_cursor);
+      }
     }
 
     return res.status(200).json({ success: true, deleted, checkedAt: new Date().toISOString() });
