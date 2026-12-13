@@ -701,6 +701,63 @@ body{isolation:isolate;justify-content:flex-start;background:radial-gradient(ell
 @media(max-width:520px){body{padding:18px 12px 30px}.navbar{border-radius:18px}.card{border-radius:23px}.stats-panel{border-radius:22px}.status-pill{font-size:.6rem;padding:6px 8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+
+/* Refined Liquid Glass — pearl white glass on a softly dark neutral canvas */
+:root{
+ --bg:#10141b;--surface:rgba(245,249,255,.075);--surface-hover:rgba(245,249,255,.12);
+ --border:rgba(239,246,255,.19);--border-bright:rgba(247,251,255,.34);
+ --text:#f7f9fc;--muted:#b7c0cd;--accent:#e5efff;--accent-text:#151b25;--success:#9de8ce;
+}
+html{background:#10141b}
+body{
+ background:
+  radial-gradient(ellipse 75% 42% at 50% -12%,rgba(220,233,255,.105),transparent 72%),
+  radial-gradient(ellipse 65% 48% at 0% 42%,rgba(144,174,218,.075),transparent 72%),
+  radial-gradient(ellipse 65% 48% at 100% 76%,rgba(139,198,190,.055),transparent 74%),
+  linear-gradient(155deg,#171c25 0%,#11161e 52%,#0d1219 100%);
+ color:#f7f9fc;
+}
+.bg-grid{opacity:.105;background-image:linear-gradient(to right,rgba(240,246,255,.07) 1px,transparent 1px),linear-gradient(to bottom,rgba(240,246,255,.07) 1px,transparent 1px)}
+.ambient-glow{background:radial-gradient(ellipse,rgba(220,232,255,.105),rgba(176,207,205,.045) 43%,transparent 72%);filter:blur(82px)}
+.navbar,.card,.history-card,.info-box,.stats-panel{
+ background:linear-gradient(145deg,rgba(248,251,255,.125),rgba(230,239,255,.052) 48%,rgba(255,255,255,.035));
+ border:1px solid rgba(242,247,255,.2);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.23),inset 0 -1px 0 rgba(255,255,255,.045),0 18px 55px rgba(0,0,0,.2);
+ backdrop-filter:blur(34px) saturate(135%);-webkit-backdrop-filter:blur(34px) saturate(135%);
+}
+.navbar{background:linear-gradient(115deg,rgba(255,255,255,.145),rgba(235,242,252,.065));}
+.logo-box{background:linear-gradient(145deg,#fff,#e2eaf5 60%,#cbd8e8);color:#202936;box-shadow:0 5px 22px rgba(220,232,250,.16)}
+.status-pill{background:rgba(255,255,255,.075);border-color:rgba(245,249,255,.19);color:#c8d2df}
+.status-dot,.status-indicator{background:#8fe1c5;box-shadow:0 0 12px rgba(143,225,197,.55)}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(236,243,252,.055) 55%,rgba(255,255,255,.035));border-color:rgba(243,248,255,.22)}
+.card-header h1{color:#fff;text-shadow:0 2px 24px rgba(255,255,255,.09)}
+.card-header p{color:#c1cad6}
+.retention-control{background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(230,239,250,.035));border-color:rgba(244,248,255,.19);box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 12px 30px rgba(0,0,0,.12)}
+.retention-trigger{background:linear-gradient(115deg,rgba(255,255,255,.13),rgba(255,255,255,.045));border-color:rgba(246,250,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.19),0 8px 24px rgba(0,0,0,.1)}
+.retention-trigger-icon,.option-symbol{color:#e5edf8;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(215,229,247,.055));border-color:rgba(245,249,255,.19)}
+.retention-trigger-copy strong,.option-copy strong{color:#fff}
+.retention-trigger-copy small,.option-copy small,.retention-note{color:#b8c2d0}
+.retention-menu{background:linear-gradient(145deg,rgba(49,57,70,.97),rgba(28,35,46,.98));border-color:rgba(244,248,255,.22);box-shadow:0 24px 65px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,255,255,.17);backdrop-filter:blur(38px) saturate(140%);-webkit-backdrop-filter:blur(38px) saturate(140%)}
+.retention-menu-heading{color:#dce8f8}
+.retention-option:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.1)}
+.retention-option.selected{background:linear-gradient(100deg,rgba(225,237,255,.15),rgba(255,255,255,.045));border-color:rgba(245,249,255,.19)}
+.retention-option.selected .option-check{color:#202a38;background:#e7eff9;border-color:#e7eff9;box-shadow:0 0 14px rgba(230,240,255,.2)}
+.dropzone{background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(238,245,255,.025));border-color:rgba(237,245,255,.29);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.dropzone:hover,.dropzone.dragover{border-color:rgba(218,237,255,.62);background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(214,232,248,.045));box-shadow:0 0 34px rgba(213,231,255,.075),inset 0 1px 0 rgba(255,255,255,.17)}
+.upload-icon{background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(226,237,249,.065));border-color:rgba(245,249,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 25px rgba(0,0,0,.14)}
+.stats-panel{background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(230,239,250,.035));border-color:rgba(241,247,255,.2)}
+.stat-card{background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(226,236,249,.035));border-color:rgba(242,247,255,.15)}
+.stat-card strong{color:#fff;text-shadow:0 2px 18px rgba(255,255,255,.1)}
+.progress-fill{background:linear-gradient(90deg,#c7d9f1,#f0f5fc);box-shadow:0 0 14px rgba(225,237,255,.28)}
+.btn-primary{background:linear-gradient(135deg,#f4f7fc,#cbd8e9);color:#202a38;box-shadow:0 6px 20px rgba(220,233,250,.13),inset 0 1px 0 #fff}
+.btn-mini,.tab-btn{background:rgba(255,255,255,.075);border-color:rgba(245,249,255,.17);color:#e9eef6}
+.tab-btn.active{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.27)}
+.url-input{background:rgba(7,12,19,.32);border-color:rgba(242,247,255,.17);color:#f5f8fc}
+.preview-wrapper,.progress-section{background:rgba(5,10,17,.28)}
+.toast{background:rgba(37,45,57,.96);color:#f6f8fc;border-color:rgba(245,249,255,.2)}
+.turnstile-widget{margin:4px 0 14px;min-height:0;display:flex;justify-content:center}
+@media(max-width:520px){body{padding:18px 12px 30px}}
+
 </style>
 </head>
 <body>
@@ -748,7 +805,7 @@ body{isolation:isolate;justify-content:flex-start;background:radial-gradient(ell
         </div>
         <small class="retention-note">File sementara akan dihapus otomatis setelah masa simpan berakhir.</small>
       </div>
-<div class="security-strip"><b>✦</b><span><strong>Protected upload</strong><small>Cloudflare anti-bot verification</small></span><em>SECURE</em></div><div id="turnstileWidget" class="turnstile-widget"></div><div class="dropzone" id="dropzone">
+<div id="turnstileWidget" class="turnstile-widget"></div><div class="dropzone" id="dropzone">
         <div class="upload-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
