@@ -643,6 +643,37 @@
 .stat-card span,.stat-card small{display:block;color:var(--muted);font-size:.68rem}.stat-card strong{display:block;font-size:1.55rem;letter-spacing:-.05em;margin:7px 0 3px;color:#eaf1ff}.stat-card small{font-size:.61rem;line-height:1.4}.stats-updated{margin-top:11px;color:var(--muted);font:.64rem 'JetBrains Mono',monospace}
 @media(max-width:520px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats-panel{padding:15px}.stats-heading h2{font-size:.94rem}}
 
+
+:root{--accent:#78aaff;--accent-text:#07111f;--border:rgba(180,205,255,.12);--border-bright:rgba(145,185,255,.32)}
+body{background:radial-gradient(ellipse at 50% -12%,rgba(43,91,170,.19),transparent 48%),#05070c}
+.ambient-glow{background:radial-gradient(circle,rgba(45,115,255,.16),rgba(30,75,160,.06) 42%,transparent 72%)}
+.navbar,.card,.history-card,.info-box{background:linear-gradient(145deg,rgba(24,31,47,.72),rgba(10,13,22,.72));border-color:rgba(160,190,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 18px 55px rgba(0,0,0,.28)}
+.logo-box{background:linear-gradient(145deg,#a9ceff,#4b8dff);color:#07111f;box-shadow:0 0 22px rgba(75,141,255,.25)}
+.retention-control{position:relative;z-index:5;display:grid;gap:10px;margin:0 0 16px;padding:16px;border:1px solid rgba(145,180,255,.17);border-radius:18px;background:linear-gradient(145deg,rgba(44,61,91,.34),rgba(13,18,30,.48));box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 32px rgba(0,0,0,.16);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.retention-label-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.retention-label-row label{font-size:.84rem;font-weight:650;color:#f2f6ff}
+.retention-hint{font:500 .58rem 'JetBrains Mono',monospace;letter-spacing:.13em;color:#8bb8ff;padding:5px 8px;border:1px solid rgba(112,165,255,.2);border-radius:999px;background:rgba(78,137,255,.08)}
+.retention-picker{position:relative}.retention-trigger{width:100%;min-height:64px;display:flex;align-items:center;gap:12px;padding:11px 14px;text-align:left;color:var(--text);border:1px solid rgba(142,180,255,.22);border-radius:14px;background:linear-gradient(120deg,rgba(68,112,190,.16),rgba(255,255,255,.035));box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 18px rgba(0,0,0,.12);cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.retention-trigger:hover,.retention-picker.open .retention-trigger{border-color:rgba(125,177,255,.55);background:linear-gradient(120deg,rgba(68,112,190,.23),rgba(255,255,255,.055));box-shadow:0 0 0 3px rgba(79,140,255,.08),inset 0 1px 0 rgba(255,255,255,.08)}
+.retention-trigger-icon{width:36px;height:36px;display:grid;place-items:center;flex:0 0 36px;border-radius:11px;color:#a8ccff;font-size:1.35rem;background:linear-gradient(145deg,rgba(94,154,255,.2),rgba(94,154,255,.06));border:1px solid rgba(130,180,255,.18)}
+.retention-trigger-copy,.option-copy{display:grid;gap:3px;min-width:0;flex:1}.retention-trigger-copy strong{font-size:.88rem;font-weight:650;color:#f4f7ff}.retention-trigger-copy small,.option-copy small{font-size:.7rem;color:#9baac3;font-weight:400}
+.retention-chevron{width:18px;height:18px;color:#9fbce9;transition:transform .22s}.retention-picker.open .retention-chevron{transform:rotate(180deg)}
+.retention-menu{position:absolute;z-index:30;top:calc(100% + 9px);left:0;right:0;padding:8px;border:1px solid rgba(145,185,255,.25);border-radius:17px;background:linear-gradient(145deg,rgba(25,34,53,.96),rgba(9,14,25,.97));box-shadow:0 22px 65px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.09),0 0 30px rgba(60,120,230,.1);backdrop-filter:blur(30px) saturate(150%);-webkit-backdrop-filter:blur(30px) saturate(150%);animation:glassMenuIn .18s ease-out;max-height:min(390px,55dvh);overflow:auto}.retention-menu[hidden]{display:none}
+@keyframes glassMenuIn{from{opacity:0;transform:translateY(-7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.retention-menu-heading{padding:8px 10px 9px;color:#83b2ff;font:500 .58rem 'JetBrains Mono',monospace;letter-spacing:.14em}
+.retention-option{width:100%;display:flex;align-items:center;gap:11px;padding:10px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--text);text-align:left;cursor:pointer;transition:background .16s,border-color .16s}.retention-option+.retention-option{margin-top:2px}
+.retention-option:hover{background:rgba(112,164,255,.09);border-color:rgba(130,175,255,.12)}.retention-option.selected{background:linear-gradient(100deg,rgba(71,132,235,.2),rgba(71,132,235,.06));border-color:rgba(123,172,255,.2)}
+.option-symbol{width:36px;height:36px;display:grid;place-items:center;flex:0 0 36px;border:1px solid rgba(137,180,255,.16);border-radius:10px;background:rgba(100,155,255,.09);color:#a9ccff;font:600 .72rem 'JetBrains Mono',monospace}
+.option-copy strong{font-size:.82rem;font-weight:600;color:#f0f5ff}.option-check{width:22px;height:22px;display:grid;place-items:center;margin-left:auto;border-radius:50%;font-size:.75rem;color:transparent;border:1px solid rgba(170,195,235,.26)}
+.retention-option.selected .option-check{color:#07111f;background:#91bdff;border-color:#91bdff;box-shadow:0 0 15px rgba(100,160,255,.3)}
+.retention-note{font-size:.7rem;color:#96a4bb;line-height:1.5}
+.stats-panel{background:linear-gradient(145deg,rgba(19,29,47,.78),rgba(8,13,23,.82));border-color:rgba(120,165,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 50px rgba(0,0,0,.25)}
+.stat-card{background:linear-gradient(145deg,rgba(70,100,150,.13),rgba(255,255,255,.025));border-color:rgba(155,185,235,.1)}.stat-card strong{color:#eaf2ff}
+.progress-fill{background:linear-gradient(90deg,#438aff,#a6d1ff);box-shadow:0 0 14px rgba(76,145,255,.5)}
+.btn-primary{background:linear-gradient(135deg,#a8ceff,#5b98ff);color:#07111f;box-shadow:0 5px 18px rgba(70,135,255,.2)}
+.toast{background:rgba(19,31,52,.94);color:#eaf2ff;border:1px solid rgba(135,180,255,.28);backdrop-filter:blur(18px)}
+@media(max-width:520px){.retention-control{padding:14px}.retention-menu{max-height:52dvh}.retention-option{padding:9px}.retention-trigger{min-height:60px}}
+@media(prefers-reduced-motion:reduce){.retention-menu{animation:none}.retention-trigger,.retention-option,.retention-chevron{transition:none}}
+
 </style>
 </head>
 <body>
@@ -671,14 +702,25 @@
       </div>
 
       <div class="retention-control">
-  <label for="retentionSelect">Masa simpan file</label>
-  <select id="retentionSelect">
-    <option value="permanent" selected>Permanen — tidak dihapus otomatis</option>
-    <option value="1h">1 Jam</option><option value="6h">6 Jam</option>
-    <option value="24h">24 Jam</option><option value="7d">7 Hari</option><option value="30d">30 Hari</option>
-  </select>
-  <small>File sementara dihapus otomatis oleh proses cleanup setelah masa simpan berakhir.</small>
-</div>
+        <div class="retention-label-row"><label id="retentionLabel">Masa simpan file</label><span class="retention-hint">RETENTION</span></div>
+        <input type="hidden" id="retentionSelect" value="permanent">
+        <div class="retention-picker" id="retentionPicker">
+          <button class="retention-trigger" id="retentionTrigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span class="retention-trigger-icon">◷</span><span class="retention-trigger-copy"><strong id="retentionValue">Permanen</strong><small id="retentionDescription">Simpan tanpa batas waktu</small></span>
+            <svg class="retention-chevron" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="retention-menu" id="retentionMenu" role="listbox" hidden>
+            <div class="retention-menu-heading">PILIH MASA SIMPAN</div>
+            <button class="retention-option selected" type="button" role="option" aria-selected="true" data-value="permanent" data-label="Permanen" data-description="Simpan tanpa batas waktu"><span class="option-symbol">∞</span><span class="option-copy"><strong>Permanen</strong><small>Tidak dihapus otomatis</small></span><span class="option-check">✓</span></button>
+            <button class="retention-option" type="button" role="option" aria-selected="false" data-value="1h" data-label="1 Jam" data-description="Kedaluwarsa dalam 1 jam"><span class="option-symbol">1h</span><span class="option-copy"><strong>1 Jam</strong><small>Untuk berbagi sementara</small></span><span class="option-check">✓</span></button>
+            <button class="retention-option" type="button" role="option" aria-selected="false" data-value="6h" data-label="6 Jam" data-description="Kedaluwarsa dalam 6 jam"><span class="option-symbol">6h</span><span class="option-copy"><strong>6 Jam</strong><small>Untuk kebutuhan singkat</small></span><span class="option-check">✓</span></button>
+            <button class="retention-option" type="button" role="option" aria-selected="false" data-value="24h" data-label="24 Jam" data-description="Kedaluwarsa dalam 24 jam"><span class="option-symbol">24h</span><span class="option-copy"><strong>24 Jam</strong><small>Aktif selama satu hari</small></span><span class="option-check">✓</span></button>
+            <button class="retention-option" type="button" role="option" aria-selected="false" data-value="7d" data-label="7 Hari" data-description="Kedaluwarsa dalam 7 hari"><span class="option-symbol">7d</span><span class="option-copy"><strong>7 Hari</strong><small>Aktif selama satu minggu</small></span><span class="option-check">✓</span></button>
+            <button class="retention-option" type="button" role="option" aria-selected="false" data-value="30d" data-label="30 Hari" data-description="Kedaluwarsa dalam 30 hari"><span class="option-symbol">30d</span><span class="option-copy"><strong>30 Hari</strong><small>Aktif selama satu bulan</small></span><span class="option-check">✓</span></button>
+          </div>
+        </div>
+        <small class="retention-note">File sementara akan dihapus otomatis setelah masa simpan berakhir.</small>
+      </div>
 <div class="dropzone" id="dropzone">
         <div class="upload-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -806,6 +848,23 @@
     let currentMedia = { url: '', name: '', type: '' };
     let activeFormat = 'url';
     const retentionSelect = document.getElementById('retentionSelect');
+
+    const retentionPicker = document.getElementById('retentionPicker');
+    const retentionTrigger = document.getElementById('retentionTrigger');
+    const retentionMenu = document.getElementById('retentionMenu');
+    const retentionValue = document.getElementById('retentionValue');
+    const retentionDescription = document.getElementById('retentionDescription');
+    const retentionOptions = [...document.querySelectorAll('.retention-option')];
+    function closeRetentionMenu(){retentionPicker.classList.remove('open');retentionTrigger.setAttribute('aria-expanded','false');retentionMenu.hidden=true;}
+    retentionTrigger.addEventListener('click',()=>{const open=retentionMenu.hidden;retentionMenu.hidden=!open;retentionPicker.classList.toggle('open',open);retentionTrigger.setAttribute('aria-expanded',String(open));});
+    retentionOptions.forEach(option=>option.addEventListener('click',()=>{
+      retentionSelect.value=option.dataset.value;retentionValue.textContent=option.dataset.label;retentionDescription.textContent=option.dataset.description;
+      retentionOptions.forEach(item=>{const selected=item===option;item.classList.toggle('selected',selected);item.setAttribute('aria-selected',String(selected));});
+      closeRetentionMenu();
+    }));
+    document.addEventListener('click',event=>{if(!retentionPicker.contains(event.target))closeRetentionMenu();});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape')closeRetentionMenu();});
+
 
     mainCard.addEventListener('mousemove', (e) => {
       const rect = mainCard.getBoundingClientRect();
