@@ -6,11 +6,9 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-const countSince = async (resource_type, start_at) => {
-  const result = await cloudinary.api.resources({
-    resource_type, type: 'upload', prefix: 'roxylabs/', max_results: 1,
-    ...(start_at ? { start_at } : {}),
-  });
+const countMatching = async (createdAtFilter = '') => {
+  const expression = ['folder=roxylabs', createdAtFilter].filter(Boolean).join(' AND ');
+  const result = await cloudinary.search.expression(expression).max_results(1).execute();
   return Number(result.total_count || 0);
 };
 
@@ -22,23 +20,17 @@ export default async function handler(req, res) {
     const now = new Date();
     const today = new Date(now); today.setUTCHours(0, 0, 0, 0);
     const month = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
-    const types = ['image', 'video', 'raw'];
-
-    const totals = await Promise.all(types.map(async type => ({
-      total: await countSince(type),
-      today: await countSince(type, today.toISOString()),
-      month: await countSince(type, month.toISOString()),
-    })));
+    const [all, daily, monthly] = await Promise.all([
+      countMatching(),
+      countMatching(`created_at>${today.toISOString()}`),
+      countMatching(`created_at>${month.toISOString()}`),
+    ]);
 
     return res.status(200).json({
       status: 'online',
       checkedAt: now.toISOString(),
       timezone: 'UTC',
-      totals: totals.reduce((acc, item) => ({
-        all: acc.all + item.total,
-        today: acc.today + item.today,
-        month: acc.month + item.month,
-      }), { all: 0, today: 0, month: 0 }),
+      totals: { all, today: daily, month: monthly },
     });
   } catch (error) {
     console.error('Stats error:', error);
