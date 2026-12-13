@@ -748,7 +748,7 @@ body{isolation:isolate;justify-content:flex-start;background:radial-gradient(ell
         </div>
         <small class="retention-note">File sementara akan dihapus otomatis setelah masa simpan berakhir.</small>
       </div>
-<div class="dropzone" id="dropzone">
+<div class="security-strip"><b>✦</b><span><strong>Protected upload</strong><small>Cloudflare anti-bot verification</small></span><em>SECURE</em></div><div id="turnstileWidget" class="turnstile-widget"></div><div class="dropzone" id="dropzone">
         <div class="upload-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -853,7 +853,10 @@ body{isolation:isolate;justify-content:flex-start;background:radial-gradient(ell
   <!-- Toast -->
   <div class="toast" id="toast">Tautan disalin ke clipboard!</div>
 
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   <script>
+    let turnstileToken = "";
+    let turnstileWidgetId = null;
     const mainCard = document.getElementById('mainCard');
     const dropzone = document.getElementById('dropzone');
     const fileInput = document.getElementById('fileInput');
@@ -968,6 +971,7 @@ body{isolation:isolate;justify-content:flex-start;background:radial-gradient(ell
     });
 
     async function handleUpload(file) {
+      if (!file) return;
       if (file.size > 100 * 1024 * 1024) {
         return showToast('Ukuran file maksimal 100 MB!');
       }
@@ -979,7 +983,10 @@ body{isolation:isolate;justify-content:flex-start;background:radial-gradient(ell
       statusText.innerText = `Menghubungkan server...`;
 
       try {
-        const signRes = await fetch('/api/sign', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ retention: retentionSelect.value }) });
+        if (!turnstileToken) throw new Error('Selesaikan verifikasi anti-bot terlebih dahulu.');
+        const signRes = await fetch('/api/sign', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ retention: retentionSelect.value, turnstileToken }) });
+        turnstileToken = '';
+        if (window.turnstile && turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
         if (!signRes.ok) throw new Error('Gagal meminta otorisasi server');
         const { signature, timestamp, folder, cloudName, apiKey, tags, context } = await signRes.json();
 
@@ -1112,6 +1119,25 @@ body{isolation:isolate;justify-content:flex-start;background:radial-gradient(ell
     });
 
     renderHistory();
+
+    async function initTurnstile() {
+      try {
+        const response = await fetch('/api/config', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Anti-bot config missing');
+        const data = await response.json();
+        const mount = () => {
+          if (!window.turnstile) return setTimeout(mount, 150);
+          turnstileWidgetId = window.turnstile.render('#turnstileWidget', {
+            sitekey: data.turnstileSiteKey, theme: 'dark', size: 'flexible',
+            callback: token => { turnstileToken = token; },
+            'expired-callback': () => { turnstileToken = ''; },
+            'error-callback': () => { turnstileToken = ''; showToast('Verifikasi anti-bot gagal.'); }
+          });
+        };
+        mount();
+      } catch { showToast('Anti-bot belum dikonfigurasi.'); }
+    }
+    initTurnstile();
 
     function formatRuntime(seconds) {
       if (!Number.isFinite(seconds)) return '—';
