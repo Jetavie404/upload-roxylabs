@@ -7,7 +7,7 @@ cloudinary.config({
 });
 
 const countMatching = async (createdAtFilter = '') => {
-  const expression = ['asset_folder=roxylabs', createdAtFilter].filter(Boolean).join(' AND ');
+  const expression = ['asset_folder=roxylabs', 'type=upload', createdAtFilter].filter(Boolean).join(' AND ');
   const result = await cloudinary.search.expression(expression).max_results(1).execute();
   return Number(result.total_count || 0);
 };
@@ -23,8 +23,8 @@ export default async function handler(req, res) {
     const month = new Date(Date.UTC(jakartaNow.getUTCFullYear(), jakartaNow.getUTCMonth(), 1) - 7 * 60 * 60 * 1000);
     const [all, daily, monthly] = await Promise.all([
       countMatching(),
-      countMatching(`created_at>${today.toISOString()}`),
-      countMatching(`created_at>${month.toISOString()}`),
+      countMatching(`created_at>"${today.toISOString()}"`),
+      countMatching(`created_at>"${month.toISOString()}"`),
     ]);
 
     return res.status(200).json({
