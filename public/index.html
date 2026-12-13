@@ -632,7 +632,18 @@
       .url-bar { flex-direction: column; }
       .btn-primary { padding: 11px; justify-content: center; }
     }
-  </style>
+  
+.retention-control{display:grid;gap:8px;margin:0 0 14px;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.035)}
+.retention-control label{font-size:.82rem;font-weight:600}.retention-control select{width:100%;padding:12px 13px;border-radius:10px;border:1px solid rgba(120,160,255,.24);background:#111722;color:var(--text);font:inherit;outline:none}.retention-control small{font-size:.72rem;color:var(--muted);line-height:1.45}
+.stats-panel{width:100%;padding:18px;background:rgba(14,19,31,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(125,160,255,.16);border-radius:20px;box-shadow:0 16px 45px rgba(0,0,0,.25)}
+.stats-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.stats-heading h2{font-size:1rem;margin-top:3px}.eyebrow{font:500 .62rem 'JetBrains Mono',monospace;letter-spacing:.13em;color:#78a9ff}
+.stats-status{display:flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:.68rem;white-space:nowrap}.stats-status i{width:7px;height:7px;border-radius:50%;background:#f59e0b}
+.stats-status.online{color:#6ee7b7}.stats-status.online i{background:#10b981}.stats-status.offline{color:#fca5a5}.stats-status.offline i{background:#ef4444}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.stat-card{min-width:0;padding:13px;border:1px solid rgba(255,255,255,.075);border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018))}
+.stat-card span,.stat-card small{display:block;color:var(--muted);font-size:.68rem}.stat-card strong{display:block;font-size:1.55rem;letter-spacing:-.05em;margin:7px 0 3px;color:#eaf1ff}.stat-card small{font-size:.61rem;line-height:1.4}.stats-updated{margin-top:11px;color:var(--muted);font:.64rem 'JetBrains Mono',monospace}
+@media(max-width:520px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats-panel{padding:15px}.stats-heading h2{font-size:.94rem}}
+
+</style>
 </head>
 <body>
 
@@ -659,7 +670,16 @@
         <p>Hosting cepat untuk menyimpan dan membagikan gambar, GIF, video, maupun audio dengan tautan langsung berbasis CDN.</p>
       </div>
 
-      <div class="dropzone" id="dropzone">
+      <div class="retention-control">
+  <label for="retentionSelect">Masa simpan file</label>
+  <select id="retentionSelect">
+    <option value="permanent" selected>Permanen — tidak dihapus otomatis</option>
+    <option value="1h">1 Jam</option><option value="6h">6 Jam</option>
+    <option value="24h">24 Jam</option><option value="7d">7 Hari</option><option value="30d">30 Hari</option>
+  </select>
+  <small>File sementara akan dihapus otomatis setelah masa simpan berakhir.</small>
+</div>
+<div class="dropzone" id="dropzone">
         <div class="upload-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -710,7 +730,17 @@
       </div>
     </main>
 
-    <!-- Feature Highlights -->
+    <section class="stats-panel" aria-label="Statistik layanan">
+  <div class="stats-heading"><div><span class="eyebrow">LIVE OVERVIEW</span><h2>Statistik Upload</h2></div><span class="stats-status" id="apiStatus"><i></i> Memeriksa API</span></div>
+  <div class="stats-grid">
+    <article class="stat-card"><span>Total Upload</span><strong id="statAll">—</strong><small>Semua media tersimpan</small></article>
+    <article class="stat-card"><span>Hari Ini</span><strong id="statToday">—</strong><small>Upload hari ini (UTC)</small></article>
+    <article class="stat-card"><span>Bulan Ini</span><strong id="statMonth">—</strong><small>Upload bulan ini (UTC)</small></article>
+    <article class="stat-card"><span>API Runtime</span><strong id="statRuntime">—</strong><small>Runtime instance, bukan uptime global</small></article>
+  </div>
+  <div class="stats-updated" id="statsUpdated">Statistik diperbarui otomatis.</div>
+</section>
+<!-- Feature Highlights -->
     <section class="info-grid">
       <div class="info-box">
         <div class="info-box-title">
@@ -775,6 +805,7 @@
 
     let currentMedia = { url: '', name: '', type: '' };
     let activeFormat = 'url';
+    const retentionSelect = document.getElementById('retentionSelect');
 
     mainCard.addEventListener('mousemove', (e) => {
       const rect = mainCard.getBoundingClientRect();
@@ -862,9 +893,9 @@
       statusText.innerText = `Menghubungkan server...`;
 
       try {
-        const signRes = await fetch('/api/sign', { method: 'POST' });
+        const signRes = await fetch('/api/sign', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ retention: retentionSelect.value }) });
         if (!signRes.ok) throw new Error('Gagal meminta otorisasi server');
-        const { signature, timestamp, folder, cloudName, apiKey } = await signRes.json();
+        const { signature, timestamp, folder, cloudName, apiKey, tags, context } = await signRes.json();
 
         const formData = new FormData();
         formData.append('file', file);
@@ -872,6 +903,8 @@
         formData.append('timestamp', timestamp);
         formData.append('signature', signature);
         formData.append('folder', folder);
+        formData.append('tags', tags);
+        formData.append('context', context);
 
         statusText.innerText = `Mengunggah: ${file.name}`;
 
@@ -993,6 +1026,30 @@
     });
 
     renderHistory();
+
+    function formatRuntime(seconds) {
+      if (!Number.isFinite(seconds)) return '—';
+      const days = Math.floor(seconds / 86400), hours = Math.floor((seconds % 86400) / 3600), mins = Math.floor((seconds % 3600) / 60);
+      return days ? days + 'h ' + hours + 'j' : hours ? hours + 'j ' + mins + 'm' : mins + 'm';
+    }
+    async function refreshStats() {
+      const status = document.getElementById('apiStatus');
+      try {
+        const responses = await Promise.all([fetch('/api/stats'), fetch('/api/health')]);
+        if (!responses[0].ok || !responses[1].ok) throw new Error('API tidak tersedia');
+        const stats = await responses[0].json(), health = await responses[1].json();
+        document.getElementById('statAll').textContent = Number(stats.totals.all).toLocaleString('id-ID');
+        document.getElementById('statToday').textContent = Number(stats.totals.today).toLocaleString('id-ID');
+        document.getElementById('statMonth').textContent = Number(stats.totals.month).toLocaleString('id-ID');
+        document.getElementById('statRuntime').textContent = formatRuntime(health.instanceRuntimeSeconds);
+        status.className = 'stats-status online'; status.innerHTML = '<i></i> API Online';
+        document.getElementById('statsUpdated').textContent = 'Update: ' + new Date(stats.checkedAt).toLocaleString('id-ID');
+      } catch {
+        status.className = 'stats-status offline'; status.innerHTML = '<i></i> API Offline';
+        document.getElementById('statsUpdated').textContent = 'Statistik sementara tidak dapat dimuat.';
+      }
+    }
+    refreshStats(); setInterval(refreshStats, 60000);
   </script>
 </body>
 </html>
