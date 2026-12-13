@@ -1084,27 +1084,24 @@ body{isolation:isolate;justify-content:flex-start;background:radial-gradient(ell
     }
 
     function renderHistory() {
-      const history = JSON.parse(localStorage.getItem('roxylabs_uploads') || '[]');
-      if (!history.length) {
-        historyCard.style.display = 'none';
-        return;
-      }
+      let history = [];
+      try { history = JSON.parse(localStorage.getItem('roxylabs_uploads') || '[]'); } catch {}
+      if (!Array.isArray(history) || !history.length) { historyCard.style.display = 'none'; return; }
       historyCard.style.display = 'block';
-      historyList.innerHTML = history.map(item => `
-        <div class="history-item">
-          <div class="history-left">
-            ${item.type === 'image' 
-              ? `<img src="${item.url}" class="history-thumb" alt="thumb" />` 
-              : `<div class="history-thumb" style="display:grid;place-items:center;font-size:0.65rem;color:#8e8e98;">MEDIA</div>`
-            }
-            <div class="history-info">
-              <div class="history-name">${item.name}</div>
-              <div class="history-meta">${item.format} • ${item.size}</div>
-            </div>
-          </div>
-          <button class="btn-mini" onclick="copyQuick('${item.url}')">Salin</button>
-        </div>
-      `).join('');
+      historyList.replaceChildren();
+      history.slice(0, 8).forEach(item => {
+        const row = document.createElement('div'); row.className = 'history-item';
+        const left = document.createElement('div'); left.className = 'history-left';
+        const info = document.createElement('div'); info.className = 'history-info';
+        const name = document.createElement('div'); name.className = 'history-name';
+        name.textContent = String(item.name || 'File');
+        const meta = document.createElement('div'); meta.className = 'history-meta';
+        meta.textContent = String(item.format || 'MEDIA') + ' • ' + String(item.size || '');
+        info.append(name, meta); left.append(info);
+        const button = document.createElement('button'); button.className = 'btn-mini';
+        button.textContent = 'Salin'; button.addEventListener('click', () => copyQuick(item.url));
+        row.append(left, button); historyList.appendChild(row);
+      });
     }
 
     window.copyQuick = (url) => {
