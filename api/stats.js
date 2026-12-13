@@ -18,8 +18,9 @@ export default async function handler(req, res) {
 
   try {
     const now = new Date();
-    const today = new Date(now); today.setUTCHours(0, 0, 0, 0);
-    const month = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+    const jakartaNow = new Date(now.getTime() + 7 * 60 * 60 * 1000);
+    const today = new Date(Date.UTC(jakartaNow.getUTCFullYear(), jakartaNow.getUTCMonth(), jakartaNow.getUTCDate()) - 7 * 60 * 60 * 1000);
+    const month = new Date(Date.UTC(jakartaNow.getUTCFullYear(), jakartaNow.getUTCMonth(), 1) - 7 * 60 * 60 * 1000);
     const [all, daily, monthly] = await Promise.all([
       countMatching(),
       countMatching(`created_at>${today.toISOString()}`),
@@ -29,7 +30,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       status: 'online',
       checkedAt: now.toISOString(),
-      timezone: 'UTC',
+      timezone: 'Asia/Jakarta',
       totals: { all, today: daily, month: monthly },
     });
   } catch (error) {
